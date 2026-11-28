@@ -59,6 +59,14 @@ Após aplicar os recursos, você pode acessar os addons através do IP/DNS do In
 - **Jaeger**: http://jaeger.seu-dominio.com
 - **Kiali**: http://kiali.seu-dominio.com
 
+Os manifests `admin-gateway.yaml`, `argocd-virtualservice.yaml` e
+`longhorn-virtualservice.yaml` também expõem Argo CD e Longhorn em
+`argocd.uday.corp` e `longhorn.uday.corp`. Configure esses nomes para o IP
+do IngressGateway e aplique os três arquivos para habilitar as rotas.
+O acesso externo é HTTP e não há controle de acesso adicional no gateway;
+restrinja o acesso pela rede. O Argo CD mantém TLS entre o gateway e o
+servidor, sem validar o certificado interno.
+
 Se estiver usando localmente, você pode fazer port-forward:
 
 ```bash
